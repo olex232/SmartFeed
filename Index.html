@@ -1,0 +1,1481 @@
+<!DOCTYPE html>
+<html lang="es" class="scroll-smooth">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>SmartFeed | Dispensador Automático de Comida para Mascotas</title>
+<!-- Tailwind CSS -->
+<script src="https://cdn.tailwindcss.com"></script>
+<!-- Google Fonts: Space Grotesk para títulos modernos y Inter para lectura -->
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Space+Grotesk:wght@700;800&display=swap" rel="stylesheet">
+<!-- Lucide Icons -->
+<script src="https://unpkg.com/lucide@latest"></script>
+
+<script>
+tailwind.config = {
+theme: {
+extend: {
+fontFamily: {
+sans: ['Inter', 'sans-serif'],
+display: ['Space Grotesk', 'sans-serif'],
+},
+colors: {
+sfYellow: '#FAD074',
+sfBlue: '#4E7AD3',
+sfBlack: '#111111',
+sfWhite: '#FFFFFF',
+sfOffWhite: '#F8F9FA'
+},
+boxShadow: {
+'neo': '6px 6px 0px 0px #111111',
+'neo-sm': '4px 4px 0px 0px #111111',
+'neo-lg': '10px 10px 0px 0px #111111',
+}
+}
+}
+}
+</script>
+<style>
+/* Estilos personalizados para mantener estética geométrica limpia */
+.neo-border {
+border: 3px solid #111111;
+}
+.neo-card {
+border: 3px solid #111111;
+box-shadow: 6px 6px 0px 0px #111111;
+transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+.neo-card:hover {
+transform: translate(-2px, -2px);
+box-shadow: 8px 8px 0px 0px #111111;
+}
+.neo-btn {
+border: 3px solid #111111;
+box-shadow: 4px 4px 0px 0px #111111;
+transition: all 0.15s ease;
+}
+.neo-btn:active:not(:disabled) {
+transform: translate(2px, 2px);
+box-shadow: 2px 2px 0px 0px #111111;
+}
+.neo-btn:disabled {
+opacity: 0.55;
+cursor: not-allowed;
+}
+@keyframes pulseFlow {
+0%, 100% { opacity: 0.4; transform: scale(0.98); }
+50% { opacity: 1; transform: scale(1.02); }
+}
+.animate-signal {
+animation: pulseFlow 2s infinite ease-in-out;
+}
+</style>
+</head>
+<body class="bg-sfOffWhite text-sfBlack antialiased selection:bg-sfYellow selection:text-sfBlack">
+
+<!-- ==========================================
+BARRA DE NAVEGACIÓN (HEADER)
+=========================================== -->
+<header class="sticky top-0 z-50 bg-sfWhite border-b-4 border-sfBlack">
+<div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+<div class="flex justify-between items-center h-20">
+<!-- Logo y Nombre de Marca -->
+<a href="#" class="flex items-center gap-3 group">
+<!-- Recreación Vectorial Fiel del Logo SmartFeed -->
+<div class="w-12 h-12 rounded-xl overflow-hidden neo-border shadow-neo-sm group-hover:rotate-3 transition-transform bg-sfBlack flex-shrink-0">
+<svg viewBox="0 0 200 200" class="w-full h-full" xmlns="http://www.w3.org/2000/svg" aria-label="Logo SmartFeed">
+<!-- Fondo Negro Base -->
+<rect width="200" height="200" fill="#0A0A0A"/>
+<!-- Bloque Azul Superior Derecho -->
+<path d="M 162 10 L 190 10 L 190 108 L 105 108 L 105 68 L 175 68 C 175 45 168 25 162 10 Z" fill="#4E7AD3"/>
+<!-- Bloque Blanco Inferior Derecho -->
+<path d="M 105 112 L 190 112 L 190 190 L 108 190 C 115 165 112 135 105 112 Z" fill="#FFFFFF"/>
+<!-- Línea negra horizontal dentro del bloque blanco -->
+<line x1="112" y1="150" x2="165" y2="150" stroke="#0A0A0A" stroke-width="6" stroke-linecap="round"/>
+<!-- Forma Curva Amarilla Principal (Estilizada 'S' / 'P') -->
+<path d="M 28 10 L 158 10 C 168 30 173 50 173 65 L 138 65 C 138 38 118 20 96 20 C 70 20 50 40 50 65 C 50 90 70 110 96 110 C 108 135 112 165 103 190 L 58 190 C 72 162 72 130 52 106 C 36 88 22 82 10 80 L 10 68 C 26 56 34 40 34 26 C 34 18 31 13 28 10 Z" fill="#FAD074" stroke="#0A0A0A" stroke-width="5" stroke-linejoin="round"/>
+<!-- Círculo Negro Central -->
+<circle cx="98" cy="65" r="43" fill="#0A0A0A"/>
+<!-- Marco Exterior Grueso -->
+<rect x="4" y="4" width="192" height="192" fill="none" stroke="#0A0A0A" stroke-width="8"/>
+</svg>
+</div>
+<div class="flex flex-col">
+<span class="font-display font-extrabold text-2xl tracking-tight leading-none">Smart<span class="text-sfBlue">Feed</span></span>
+<span class="text-[11px] font-semibold uppercase tracking-widest text-neutral-600">Pet Tech Accesible</span>
+</div>
+</a>
+
+<!-- Enlaces de Navegación (Desktop) -->
+<nav class="hidden md:flex items-center gap-8 font-semibold text-sm">
+<a href="#nuestra-idea" class="hover:text-sfBlue transition-colors">Nuestra Idea</a>
+<a href="#funcionamiento" class="hover:text-sfBlue transition-colors">Cómo Funciona</a>
+<a href="#precio" class="hover:text-sfBlue transition-colors">Precio</a>
+<a href="#configurador" class="hover:text-sfBlue transition-colors flex items-center gap-1.5">
+<span>Configurador USB</span>
+<span class="bg-sfYellow text-sfBlack text-[10px] font-bold px-2 py-0.5 rounded-full border border-sfBlack">En Vivo</span>
+</a>
+</nav>
+
+<!-- Botón CTA -->
+<div class="flex items-center gap-3">
+<a href="#configurador" class="neo-btn bg-sfYellow hover:bg-amber-300 text-sfBlack font-bold text-sm px-5 py-2.5 rounded-xl flex items-center gap-2">
+<i data-lucide="usb" class="w-4 h-4"></i>
+<span>Configurar USB</span>
+</a>
+<!-- Botón Menú Móvil -->
+<button id="mobile-menu-btn" class="md:hidden p-2 rounded-lg neo-border bg-sfWhite" aria-label="Abrir menú">
+<i data-lucide="menu" class="w-6 h-6"></i>
+</button>
+</div>
+</div>
+</div>
+
+<!-- Menú Desplegable Móvil -->
+<div id="mobile-menu" class="hidden md:hidden bg-sfWhite border-t-2 border-sfBlack px-4 pt-3 pb-5 space-y-3">
+<a href="#nuestra-idea" class="block font-semibold py-2 px-3 rounded-lg hover:bg-sfYellow/30">Nuestra Idea</a>
+<a href="#funcionamiento" class="block font-semibold py-2 px-3 rounded-lg hover:bg-sfYellow/30">Cómo Funciona</a>
+<a href="#precio" class="block font-semibold py-2 px-3 rounded-lg hover:bg-sfYellow/30">Precio ($699 MXN)</a>
+<a href="#configurador" class="block font-bold py-2 px-3 rounded-lg bg-sfYellow/40 border border-sfBlack">Configurador USB Arduino</a>
+</div>
+</header>
+
+<!-- ==========================================
+1. HERO / PORTADA PRINCIPAL
+=========================================== -->
+<section class="relative overflow-hidden bg-sfWhite border-b-4 border-sfBlack py-16 sm:py-24">
+<!-- Elementos geométricos decorativos estilo Mondrian -->
+<div class="hidden lg:block absolute top-0 right-0 w-48 h-48 bg-sfBlue border-l-4 border-b-4 border-sfBlack"></div>
+<div class="hidden lg:block absolute bottom-0 left-0 w-32 h-32 bg-sfYellow border-r-4 border-t-4 border-sfBlack"></div>
+
+<div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
+<div class="grid grid-cols-1 lg:grid-cols-12 gap-12 items-center">
+
+<!-- Columna Izquierda: Mensaje Principal -->
+<div class="lg:col-span-7 space-y-6">
+<div class="inline-flex items-center gap-2 bg-sfYellow px-4 py-1.5 rounded-full neo-border shadow-neo-sm font-bold text-xs sm:text-sm">
+<i data-lucide="clock" class="w-4 h-4"></i>
+<span>Alimentación puntual incluso cuando no estás en casa</span>
+</div>
+
+<h1 class="font-display font-extrabold text-4xl sm:text-6xl tracking-tight leading-[1.08]">
+Tu mascota siempre bien alimentada, <span class="bg-sfBlue text-sfWhite px-3 py-0.5 rounded-xl inline-block mt-1 neo-border">sin gastar de más.</span>
+</h1>
+
+<p class="text-lg sm:text-xl text-neutral-700 max-w-2xl leading-relaxed">
+En <strong>SmartFeed</strong> diseñamos dispensadores automáticos impulsados por tecnología <strong>Arduino</strong> y materiales inteligentes para darte tranquilidad cuando sales a trabajar o estudiar, por una fracción del precio tradicional.
+</p>
+
+<div class="flex flex-wrap items-center gap-4 pt-2">
+<a href="#precio" class="neo-btn bg-sfBlack text-sfWhite hover:bg-neutral-800 font-bold text-base px-7 py-4 rounded-2xl flex items-center gap-2">
+<span>Adquirir por $699 MXN</span>
+<i data-lucide="arrow-right" class="w-5 h-5 text-sfYellow"></i>
+</a>
+<a href="#configurador" class="neo-btn bg-sfWhite hover:bg-neutral-100 text-sfBlack font-bold text-base px-6 py-4 rounded-2xl flex items-center gap-2">
+<i data-lucide="usb" class="w-5 h-5 text-sfBlue"></i>
+<span>Configurar mi equipo</span>
+</a>
+</div>
+
+<!-- Indicadores rápidos -->
+<div class="grid grid-cols-3 gap-4 pt-6 max-w-lg border-t-2 border-neutral-200">
+<div>
+<p class="font-display font-extrabold text-2xl sm:text-3xl text-sfBlack">$699</p>
+<p class="text-xs sm:text-sm text-neutral-600 font-medium">Precio accesible MXN</p>
+</div>
+<div>
+<p class="font-display font-extrabold text-2xl sm:text-3xl text-sfBlue">DS1307</p>
+<p class="text-xs sm:text-sm text-neutral-600 font-medium">Reloj de alta precisión</p>
+</div>
+<div>
+<p class="font-display font-extrabold text-2xl sm:text-3xl text-sfBlack">100%</p>
+<p class="text-xs sm:text-sm text-neutral-600 font-medium">Programable por ti</p>
+</div>
+</div>
+</div>
+
+<!-- Columna Derecha: Tarjeta Visual del Producto + Identidad -->
+<div class="lg:col-span-5">
+<div class="bg-sfYellow rounded-3xl p-6 sm:p-8 neo-card relative">
+<!-- Etiqueta superior -->
+<div class="flex justify-between items-center mb-6">
+<span class="bg-sfBlack text-sfWhite font-bold text-xs px-3 py-1 rounded-full uppercase tracking-wider">Edición Esencial v1.0</span>
+<span class="bg-sfWhite text-sfBlack font-extrabold text-sm px-3 py-1 rounded-full neo-border">$699 MXN</span>
+</div>
+
+<!-- Ilustración Esquema del Dispensador SmartFeed -->
+<div class="bg-sfWhite rounded-2xl p-6 neo-border mb-6 flex flex-col items-center justify-center relative overflow-hidden">
+<!-- Logo gigante de marca de agua -->
+<div class="w-36 h-36 rounded-2xl overflow-hidden neo-border shadow-neo mb-4 bg-sfBlack">
+<svg viewBox="0 0 200 200" class="w-full h-full" xmlns="http://www.w3.org/2000/svg">
+<rect width="200" height="200" fill="#0A0A0A"/>
+<path d="M 162 10 L 190 10 L 190 108 L 105 108 L 105 68 L 175 68 C 175 45 168 25 162 10 Z" fill="#4E7AD3"/>
+<path d="M 105 112 L 190 112 L 190 190 L 108 190 C 115 165 112 135 105 112 Z" fill="#FFFFFF"/>
+<line x1="112" y1="150" x2="165" y2="150" stroke="#0A0A0A" stroke-width="6" stroke-linecap="round"/>
+<path d="M 28 10 L 158 10 C 168 30 173 50 173 65 L 138 65 C 138 38 118 20 96 20 C 70 20 50 40 50 65 C 50 90 70 110 96 110 C 108 135 112 165 103 190 L 58 190 C 72 162 72 130 52 106 C 36 88 22 82 10 80 L 10 68 C 26 56 34 40 34 26 C 34 18 31 13 28 10 Z" fill="#FAD074" stroke="#0A0A0A" stroke-width="5" stroke-linejoin="round"/>
+<circle cx="98" cy="65" r="43" fill="#0A0A0A"/>
+<rect x="4" y="4" width="192" height="192" fill="none" stroke="#0A0A0A" stroke-width="8"/>
+</svg>
+</div>
+<h2 class="font-display font-extrabold text-xl text-center">Dispensador SmartFeed</h2>
+<p class="text-sm text-neutral-600 text-center mt-1">Arduino + RTC DS1307 + Compuerta Servo</p>
+</div>
+
+<!-- Lista corta de ventajas -->
+<ul class="space-y-2.5 text-sm font-semibold">
+<li class="flex items-center gap-2.5 bg-sfWhite/90 px-3.5 py-2 rounded-xl border-2 border-sfBlack">
+<span class="w-5 h-5 rounded-full bg-sfBlue text-white flex items-center justify-center text-xs">✓</span>
+<span>Ideal si trabajas o estudias fuera todo el día</span>
+</li>
+<li class="flex items-center gap-2.5 bg-sfWhite/90 px-3.5 py-2 rounded-xl border-2 border-sfBlack">
+<span class="w-5 h-5 rounded-full bg-sfBlue text-white flex items-center justify-center text-xs">✓</span>
+<span>Materiales ligeros, resistentes y económicos</span>
+</li>
+</ul>
+</div>
+</div>
+
+</div>
+</div>
+</section>
+
+<!-- ==========================================
+2. NUESTRA IDEA (PROPÓSITO Y ECONOMÍA)
+=========================================== -->
+<section id="nuestra-idea" class="py-20 bg-sfOffWhite border-b-4 border-sfBlack">
+<div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+<div class="max-w-3xl mx-auto text-center mb-16">
+<span class="inline-block bg-sfBlue text-sfWhite font-bold text-xs uppercase tracking-widest px-4 py-1.5 rounded-full neo-border mb-4">
+Nuestra Idea
+</span>
+<h2 class="font-display font-extrabold text-3xl sm:text-5xl tracking-tight mb-4">
+Tecnología pensada para tu ritmo de vida y tu bolsillo
+</h2>
+<p class="text-neutral-700 text-lg">
+Sabemos que amas a tu mascota, pero las jornadas laborales, clases o imprevistos fuera de casa dificultan darle de comer exactamente a sus horas.
+</p>
+</div>
+
+<div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+<!-- Pilar 1 -->
+<div class="bg-sfWhite rounded-3xl p-8 neo-card flex flex-col justify-between">
+<div>
+<div class="w-14 h-14 bg-sfYellow rounded-2xl neo-border flex items-center justify-center mb-6">
+<i data-lucide="heart-handshake" class="w-7 h-7 text-sfBlack"></i>
+</div>
+<h3 class="font-display font-bold text-2xl mb-3">Tranquilidad al salir</h3>
+<p class="text-neutral-600 leading-relaxed">
+Ayudamos a personas ocupadas a garantizar que sus perros o gatos reciban su porción puntual cuando no hay nadie en casa, evitando estrés o malpasadas.
+</p>
+</div>
+<div class="mt-6 pt-4 border-t-2 border-neutral-100 text-xs font-bold uppercase text-sfBlue">
+Cuidado responsable 24/7
+</div>
+</div>
+
+<!-- Pilar 2 -->
+<div class="bg-sfBlue text-sfWhite rounded-3xl p-8 neo-card flex flex-col justify-between">
+<div>
+<div class="w-14 h-14 bg-sfWhite rounded-2xl neo-border flex items-center justify-center mb-6">
+<i data-lucide="piggy-bank" class="w-7 h-7 text-sfBlack"></i>
+</div>
+<h3 class="font-display font-bold text-2xl mb-3">Mucho más económico</h3>
+<p class="text-blue-100 leading-relaxed">
+Los dispensadores comerciales suelen costar entre $1,800 y $3,500 MXN. Nosotros optimizamos cada componente y usamos <strong>materiales más baratos y funcionales</strong> para ofrecerlo a solo <strong>$699 MXN</strong>.
+</p>
+</div>
+<div class="mt-6 pt-4 border-t-2 border-blue-400/40 text-xs font-bold uppercase text-sfYellow">
+Ahorro de hasta un 65%
+</div>
+</div>
+
+<!-- Pilar 3 -->
+<div class="bg-sfWhite rounded-3xl p-8 neo-card flex flex-col justify-between">
+<div>
+<div class="w-14 h-14 bg-sfBlack rounded-2xl neo-border flex items-center justify-center mb-6">
+<i data-lucide="wrench" class="w-7 h-7 text-sfYellow"></i>
+</div>
+<h3 class="font-display font-bold text-2xl mb-3">Simple y reparable</h3>
+<p class="text-neutral-600 leading-relaxed">
+Sin aplicaciones complejas que fallan ni suscripciones ocultas. Al estar basado en electrónica abierta y estructura accesible, es confiable, ligero y fácil de mantener.
+</p>
+</div>
+<div class="mt-6 pt-4 border-t-2 border-neutral-100 text-xs font-bold uppercase text-sfBlack">
+Ingeniería práctica
+</div>
+</div>
+</div>
+</div>
+</section>
+
+<!-- ==========================================
+3. FUNCIONAMIENTO TÉCNICO INTERACTIVO
+=========================================== -->
+<section id="funcionamiento" class="py-20 bg-sfWhite border-b-4 border-sfBlack">
+<div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+<div class="flex flex-col lg:flex-row lg:items-end justify-between mb-14 gap-6">
+<div>
+<span class="inline-block bg-sfYellow text-sfBlack font-bold text-xs uppercase tracking-widest px-4 py-1.5 rounded-full neo-border mb-4">
+Ingeniería SmartFeed
+</span>
+<h2 class="font-display font-extrabold text-3xl sm:text-5xl tracking-tight">
+¿Cómo funciona por dentro?
+</h2>
+</div>
+<p class="text-neutral-600 max-w-xl text-base sm:text-lg">
+Combinamos tres componentes electrónicos probados para lograr una apertura mecánica exacta en el horario que tú decidas.
+</p>
+</div>
+
+<!-- Diagrama Visual de Flujo de 3 Pasos -->
+<div class="grid grid-cols-1 lg:grid-cols-3 gap-6 items-stretch mb-12">
+
+<!-- Componente 1: DS1307 -->
+<div class="bg-sfOffWhite rounded-3xl p-7 neo-card relative">
+<div class="flex items-center justify-between mb-5">
+<span class="bg-sfBlack text-sfWhite font-display font-bold text-sm px-3.5 py-1 rounded-xl">01. El Tiempo</span>
+<div class="w-12 h-12 rounded-xl bg-sfBlue text-sfWhite neo-border flex items-center justify-center">
+<i data-lucide="clock-4" class="w-6 h-6"></i>
+</div>
+</div>
+<h3 class="font-display font-extrabold text-2xl mb-2">Módulo RTC DS1307</h3>
+<p class="text-neutral-700 text-sm leading-relaxed mb-4">
+Es un reloj en tiempo real (Real-Time Clock) con batería de respaldo propia. Lleva la cuenta exacta de horas, minutos y segundos sin perder la hora aunque se vaya la luz.
+</p>
+<div class="bg-sfWhite p-3 rounded-xl border-2 border-sfBlack text-xs font-mono flex items-center justify-between">
+<span class="text-neutral-500">Protocolo I2C</span>
+<span class="font-bold text-sfBlue">Hora Exacta: OK</span>
+</div>
+</div>
+
+<!-- Componente 2: Arduino -->
+<div class="bg-sfYellow rounded-3xl p-7 neo-card relative">
+<div class="flex items-center justify-between mb-5">
+<span class="bg-sfBlack text-sfWhite font-display font-bold text-sm px-3.5 py-1 rounded-xl">02. El Cerebro</span>
+<div class="w-12 h-12 rounded-xl bg-sfWhite text-sfBlack neo-border flex items-center justify-center">
+<i data-lucide="cpu" class="w-6 h-6"></i>
+</div>
+</div>
+<h3 class="font-display font-extrabold text-2xl mb-2">Placa Arduino</h3>
+<p class="text-neutral-900 text-sm leading-relaxed mb-4">
+Lee constantemente la hora del módulo <strong>DS1307</strong> y la compara con el rango horario programado. Cuando llega la hora indicada, envía la señal de activación.
+</p>
+<div class="bg-sfBlack text-sfWhite p-3 rounded-xl text-xs font-mono flex items-center justify-between">
+<span class="text-sfYellow">if (hora == inicio)</span>
+<span class="font-bold">activarServo();</span>
+</div>
+</div>
+
+<!-- Componente 3: Servomotor -->
+<div class="bg-sfOffWhite rounded-3xl p-7 neo-card relative">
+<div class="flex items-center justify-between mb-5">
+<span class="bg-sfBlack text-sfWhite font-display font-bold text-sm px-3.5 py-1 rounded-xl">03. La Acción</span>
+<div class="w-12 h-12 rounded-xl bg-sfYellow text-sfBlack neo-border flex items-center justify-center">
+<i data-lucide="cog" class="w-6 h-6"></i>
+</div>
+</div>
+<h3 class="font-display font-extrabold text-2xl mb-2">Servomotor + Compuerta</h3>
+<p class="text-neutral-700 text-sm leading-relaxed mb-4">
+Al recibir la orden del Arduino, el servomotor gira con precisión para abrir la compuerta durante <strong>3 segundos</strong>, libera la porción y vuelve a cerrarse automáticamente en su memoria EEPROM.
+</p>
+<div class="bg-sfWhite p-3 rounded-xl border-2 border-sfBlack text-xs font-mono flex items-center justify-between">
+<span class="text-neutral-500">Ciclo Automático</span>
+<span class="font-bold text-emerald-700">Abre 3s → Cierra solo</span>
+</div>
+</div>
+
+</div>
+
+<!-- Simulador Interactivo Rápido del Mecanismo -->
+<div class="bg-sfBlack text-sfWhite rounded-3xl p-6 sm:p-10 neo-border shadow-neo">
+<div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
+<div class="lg:col-span-7 space-y-3">
+<div class="inline-flex items-center gap-2 text-sfYellow text-xs font-bold uppercase tracking-wider">
+<span class="w-2.5 h-2.5 rounded-full bg-sfYellow animate-ping"></span>
+<span>Demostración del sistema</span>
+</div>
+<h3 class="font-display font-bold text-2xl sm:text-3xl">Prueba el ciclo de apertura</h3>
+<p class="text-neutral-300 text-sm sm:text-base">
+Simula el momento en que el reloj DS1307 alcanza la hora configurada y el Arduino acciona el servomotor para liberar el alimento.
+</p>
+<div class="pt-2">
+<button id="btn-simular-compuerta" class="neo-btn bg-sfYellow hover:bg-amber-300 text-sfBlack font-bold px-6 py-3 rounded-xl inline-flex items-center gap-2">
+<i data-lucide="play" class="w-4 h-4"></i>
+<span>Simular Hora de Comida</span>
+</button>
+</div>
+</div>
+
+<!-- Estado visual del mecanismo -->
+<div class="lg:col-span-5 bg-neutral-900 border-2 border-neutral-700 rounded-2xl p-5">
+<div class="flex items-center justify-between text-xs font-mono text-neutral-400 mb-3">
+<span>MONITOR SERIAL ARDUINO</span>
+<span id="sim-status-badge" class="px-2.5 py-0.5 rounded bg-neutral-800 text-neutral-300">EN ESPERA</span>
+</div>
+<div class="space-y-2 font-mono text-xs sm:text-sm">
+<div class="flex justify-between py-1.5 border-b border-neutral-800">
+<span class="text-neutral-400">Reloj DS1307:</span>
+<span id="sim-clock" class="text-sfYellow font-bold">07:59:58 AM</span>
+</div>
+<div class="flex justify-between py-1.5 border-b border-neutral-800">
+<span class="text-neutral-400">Posición Servo:</span>
+<span id="sim-servo" class="text-sfWhite font-bold">0° (Compuerta Cerrada)</span>
+</div>
+<div class="flex justify-between py-1.5">
+<span class="text-neutral-400">Memoria EEPROM:</span>
+<span id="sim-food" class="text-neutral-300">Horario guardado</span>
+</div>
+</div>
+</div>
+</div>
+</div>
+</div>
+</section>
+
+<!-- ==========================================
+4. PRECIO Y COMPRA ($699 MXN)
+=========================================== -->
+<section id="precio" class="py-20 bg-sfYellow/30 border-b-4 border-sfBlack">
+<div class="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8">
+<div class="text-center mb-12">
+<span class="inline-block bg-sfBlack text-sfWhite font-bold text-xs uppercase tracking-widest px-4 py-1.5 rounded-full mb-4">
+Precio Justo y Transparente
+</span>
+<h2 class="font-display font-extrabold text-3xl sm:text-5xl tracking-tight">
+Todo lo que necesitas por un solo pago
+</h2>
+</div>
+
+<div class="bg-sfWhite rounded-3xl overflow-hidden neo-card">
+<div class="grid grid-cols-1 md:grid-cols-12">
+
+<!-- Lado Izquierdo: Detalles incluidos -->
+<div class="md:col-span-7 p-8 sm:p-10 space-y-6">
+<div class="inline-flex items-center gap-2 bg-sfBlue/15 text-sfBlue font-bold text-xs px-3 py-1 rounded-lg border border-sfBlue">
+<span>KIT COMPLETO ENSAMBLADO</span>
+</div>
+<h3 class="font-display font-extrabold text-3xl">SmartFeed Edición Estándar</h3>
+<p class="text-neutral-600 text-sm sm:text-base">
+Fabricado con materiales económicos de alta durabilidad para mantener el costo bajo sin sacrificar la confiabilidad mecánica.
+</p>
+
+<ul class="space-y-3 text-sm sm:text-base">
+<li class="flex items-start gap-3">
+<div class="w-6 h-6 rounded-full bg-sfYellow neo-border flex items-center justify-center flex-shrink-0 mt-0.5">
+<i data-lucide="check" class="w-3.5 h-3.5 text-sfBlack"></i>
+</div>
+<span><strong>Estructura completa SmartFeed</strong> ligera y fácil de limpiar</span>
+</li>
+<li class="flex items-start gap-3">
+<div class="w-6 h-6 rounded-full bg-sfYellow neo-border flex items-center justify-center flex-shrink-0 mt-0.5">
+<i data-lucide="check" class="w-3.5 h-3.5 text-sfBlack"></i>
+</div>
+<span><strong>Microcontrolador Arduino</strong> pre-cableado y listo para programar</span>
+</li>
+<li class="flex items-start gap-3">
+<div class="w-6 h-6 rounded-full bg-sfYellow neo-border flex items-center justify-center flex-shrink-0 mt-0.5">
+<i data-lucide="check" class="w-3.5 h-3.5 text-sfBlack"></i>
+</div>
+<span><strong>Módulo de reloj DS1307</strong> con pila incluida para guardar la hora</span>
+</li>
+<li class="flex items-start gap-3">
+<div class="w-6 h-6 rounded-full bg-sfYellow neo-border flex items-center justify-center flex-shrink-0 mt-0.5">
+<i data-lucide="check" class="w-3.5 h-3.5 text-sfBlack"></i>
+</div>
+<span><strong>Servomotor de alto torque</strong> acoplado a la compuerta dosificadora</span>
+</li>
+</ul>
+</div>
+
+<!-- Lado Derecho: Tarjeta de Precio -->
+<div class="md:col-span-5 bg-sfBlue text-sfWhite p-8 sm:p-10 border-t-4 md:border-t-0 md:border-l-4 border-sfBlack flex flex-col justify-between">
+<div>
+<p class="text-sm font-bold uppercase tracking-wider text-blue-100">Precio Único</p>
+<div class="flex items-baseline gap-2 my-3">
+<span class="font-display font-extrabold text-5xl sm:text-6xl text-sfYellow">$699</span>
+<span class="font-display font-bold text-xl">MXN</span>
+</div>
+<p class="text-xs text-blue-100 leading-relaxed">
+Hasta un 65% más accesible que otros dispensadores automáticos del mercado.
+</p>
+</div>
+
+<div class="space-y-3 mt-8">
+<button id="btn-reservar" class="w-full neo-btn bg-sfYellow hover:bg-amber-300 text-sfBlack font-extrabold text-base py-4 px-6 rounded-2xl flex items-center justify-center gap-2">
+<i data-lucide="shopping-bag" class="w-5 h-5"></i>
+<span>Apartar mi SmartFeed</span>
+</button>
+<p class="text-center text-xs text-blue-100">
+Incluye cable USB para conectar a tu computadora
+</p>
+</div>
+</div>
+
+</div>
+</div>
+</div>
+</section>
+
+<!-- ==========================================
+5. VISTA PREVIA: CONFIGURADOR DE HORARIOS ARDUINO
+=========================================== -->
+<section id="configurador" class="py-20 bg-sfOffWhite">
+<div class="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8">
+<div class="flex flex-col md:flex-row md:items-center justify-between gap-4 mb-10">
+<div>
+<div class="inline-flex items-center gap-2 bg-sfBlack text-sfYellow font-bold text-xs px-3.5 py-1 rounded-full mb-3">
+<i data-lucide="terminal" class="w-3.5 h-3.5"></i>
+<span>ETAPA 2 • VISTA PREVIA INTERACTIVA</span>
+</div>
+<h2 class="font-display font-extrabold text-3xl sm:text-4xl tracking-tight">
+Configurador de Horarios para Arduino
+</h2>
+</div>
+<p class="text-sm text-neutral-600 max-w-md">
+Aquí podrás elegir de qué hora a qué hora se abrirá la compuerta para actualizar las variables directamente en tu dispositivo conectado.
+</p>
+</div>
+
+<!-- Panel Preliminar del Configurador -->
+<div class="bg-sfWhite rounded-3xl p-6 sm:p-8 neo-card">
+<div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
+
+<!-- Controles de Horario -->
+<div class="lg:col-span-6 space-y-5">
+<div class="flex items-center justify-between pb-3 border-b-2 border-neutral-200">
+<span class="font-display font-bold text-lg">Rango de Apertura</span>
+<span class="inline-flex items-center gap-1.5 text-xs font-bold text-amber-700 bg-sfYellow/50 px-2.5 py-1 rounded-lg border border-sfBlack">
+<span class="w-2 h-2 rounded-full bg-amber-600"></span>
+Arduino Desconectado
+</span>
+</div>
+
+<div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+<div>
+<label for="hora-inicio" class="block text-xs font-bold uppercase text-neutral-600 mb-1.5">Hora de Apertura</label>
+<input type="time" id="hora-inicio" value="08:00" class="w-full px-4 py-3 rounded-xl neo-border font-mono font-bold text-base bg-sfOffWhite focus:outline-none focus:ring-2 focus:ring-sfBlue">
+</div>
+<div>
+<label for="hora-fin" class="block text-xs font-bold uppercase text-neutral-600 mb-1.5">Hora de Cierre</label>
+<input type="time" id="hora-fin" value="08:05" class="w-full px-4 py-3 rounded-xl neo-border font-mono font-bold text-base bg-sfOffWhite focus:outline-none focus:ring-2 focus:ring-sfBlue">
+</div>
+</div>
+
+<div class="bg-sfBlue/10 border-2 border-sfBlue rounded-xl p-3.5 text-xs text-neutral-800 flex items-start gap-2.5">
+<i data-lucide="info" class="w-4 h-4 text-sfBlue flex-shrink-0 mt-0.5"></i>
+<span>
+<strong>Próximamente:</strong> Al conectar tu SmartFeed por USB, este panel enviará automáticamente las nuevas variables de hora a tu placa Arduino.
+</span>
+</div>
+</div>
+
+<!-- Vista Previa de las Variables que se modificarán en el Arduino -->
+<div class="lg:col-span-6">
+<div class="bg-sfBlack text-sfWhite rounded-2xl p-5 neo-border">
+<div class="flex items-center justify-between mb-3 pb-2 border-b border-neutral-800">
+<span class="text-xs font-mono text-neutral-400">smartfeed_ds1307.ino (Variables)</span>
+<span class="text-[11px] bg-sfBlue text-white px-2 py-0.5 rounded font-bold">Vista Previa</span>
+</div>
+<pre class="font-mono text-xs sm:text-sm leading-relaxed overflow-x-auto text-neutral-200"><code><span class="text-neutral-500">// Horario configurado por el usuario</span>
+<span class="text-sfBlue">int</span> horaApertura = <span id="code-h-ini" class="text-sfYellow font-bold">8</span>;
+<span class="text-sfBlue">int</span> minutoApertura = <span id="code-m-ini" class="text-sfYellow font-bold">0</span>;
+
+<span class="text-sfBlue">int</span> horaCierre = <span id="code-h-fin" class="text-sfYellow font-bold">8</span>;
+<span class="text-sfBlue">int</span> minutoCierre = <span id="code-m-fin" class="text-sfYellow font-bold">5</span>;
+
+<span class="text-neutral-500">// El DS1307 validará este rango para mover el servo</span></code></pre>
+</div>
+</div>
+
+</div>
+</div>
+</div>
+</section>
+
+<!-- ==========================================
+FOOTER / PIE DE PÁGINA
+=========================================== -->
+<footer class="bg-sfBlack text-sfWhite border-t-4 border-sfBlack py-12">
+<div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+<div class="flex flex-col md:flex-row justify-between items-center gap-6">
+<div class="flex items-center gap-3">
+<div class="w-10 h-10 rounded-lg overflow-hidden border-2 border-sfWhite bg-sfBlack">
+<svg viewBox="0 0 200 200" class="w-full h-full" xmlns="http://www.w3.org/2000/svg">
+<rect width="200" height="200" fill="#0A0A0A"/>
+<path d="M 162 10 L 190 10 L 190 108 L 105 108 L 105 68 L 175 68 C 175 45 168 25 162 10 Z" fill="#4E7AD3"/>
+<path d="M 105 112 L 190 112 L 190 190 L 108 190 C 115 165 112 135 105 112 Z" fill="#FFFFFF"/>
+<line x1="112" y1="150" x2="165" y2="150" stroke="#0A0A0A" stroke-width="6" stroke-linecap="round"/>
+<path d="M 28 10 L 158 10 C 168 30 173 50 173 65 L 138 65 C 138 38 118 20 96 20 C 70 20 50 40 50 65 C 50 90 70 110 96 110 C 108 135 112 165 103 190 L 58 190 C 72 162 72 130 52 106 C 36 88 22 82 10 80 L 10 68 C 26 56 34 40 34 26 C 34 18 31 13 28 10 Z" fill="#FAD074" stroke="#0A0A0A" stroke-width="5" stroke-linejoin="round"/>
+<circle cx="98" cy="65" r="43" fill="#0A0A0A"/>
+</svg>
+</div>
+<span class="font-display font-extrabold text-xl">Smart<span class="text-sfYellow">Feed</span></span>
+</div>
+
+<p class="text-sm text-neutral-400 text-center">
+Dispensadores automáticos accesibles con tecnología Arduino & DS1307.
+</p>
+
+<div class="text-xs text-neutral-500">
+© 2026 SmartFeed. Todos los derechos reservados.
+</div>
+</div>
+</div>
+</footer>
+
+<!-- ==========================================
+MODAL DE RESERVA / NOTIFICACIÓN (SIN ALERT)
+=========================================== -->
+<div id="modal-reserva" class="fixed inset-0 z-50 hidden bg-black/60 backdrop-blur-xs flex items-center justify-center p-4">
+<div class="bg-sfWhite rounded-3xl max-w-md w-full p-6 sm:p-8 neo-card relative">
+<button id="close-modal" class="absolute top-4 right-4 w-9 h-9 rounded-xl neo-border bg-sfOffWhite flex items-center justify-center hover:bg-sfYellow" aria-label="Cerrar">
+<i data-lucide="x" class="w-5 h-5"></i>
+</button>
+
+<div class="w-12 h-12 rounded-2xl bg-sfYellow neo-border flex items-center justify-center mb-4">
+<i data-lucide="check-circle-2" class="w-6 h-6 text-sfBlack"></i>
+</div>
+
+<h3 class="font-display font-extrabold text-2xl mb-2">¡Excelente elección!</h3>
+<p class="text-neutral-600 text-sm mb-5">
+Estás a un paso de apartar tu dispensador <strong>SmartFeed ($699 MXN)</strong>. Déjanos tu correo o WhatsApp para coordinar la entrega.
+</p>
+
+<form id="form-reserva" class="space-y-3">
+<input type="text" required placeholder="Tu nombre" class="w-full px-4 py-3 rounded-xl neo-border text-sm focus:outline-none focus:ring-2 focus:ring-sfBlue">
+<input type="text" required placeholder="WhatsApp o Correo electrónico" class="w-full px-4 py-3 rounded-xl neo-border text-sm focus:outline-none focus:ring-2 focus:ring-sfBlue">
+<button type="submit" class="w-full neo-btn bg-sfBlue text-sfWhite font-bold py-3.5 rounded-xl hover:bg-blue-700">
+Confirmar Solicitud ($699 MXN)
+</button>
+</form>
+<div id="reserva-confirmada" class="hidden mt-4 p-3 rounded-xl bg-emerald-100 border-2 border-emerald-700 text-emerald-900 text-xs font-bold text-center">
+¡Solicitud registrada! Nos pondremos en contacto contigo muy pronto.
+</div>
+</div>
+</div>
+
+<!-- ==========================================
+5. CONFIGURADOR USB EN VIVO (WEB SERIAL API)
+=========================================== -->
+<section id="configurador" class="py-20 bg-sfOffWhite">
+<div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+<div class="flex flex-col lg:flex-row lg:items-end justify-between gap-6 mb-10">
+<div>
+<div class="inline-flex items-center gap-2 bg-sfBlack text-sfYellow font-bold text-xs px-3.5 py-1.5 rounded-full mb-3">
+<i data-lucide="usb" class="w-3.5 h-3.5"></i>
+<span>WEB SERIAL API • 9600 BAUDIOS</span>
+</div>
+<h2 class="font-display font-extrabold text-3xl sm:text-5xl tracking-tight">
+Configurador USB en Vivo
+</h2>
+</div>
+<div class="flex flex-wrap items-center gap-3">
+<button id="btn-ver-codigo" class="neo-btn bg-sfWhite hover:bg-neutral-100 text-sfBlack font-bold text-xs sm:text-sm px-4 py-2.5 rounded-xl flex items-center gap-2">
+<i data-lucide="file-code-2" class="w-4 h-4 text-sfBlue"></i>
+<span>Ver código base .ino</span>
+</button>
+</div>
+</div>
+
+<!-- Banner de advertencia si el navegador/entorno no soporta Web Serial -->
+<div id="serial-unsupported-banner" class="hidden mb-8 bg-sfYellow rounded-2xl p-5 neo-border shadow-neo-sm">
+<div class="flex items-start gap-3.5">
+<div class="w-10 h-10 rounded-xl bg-sfBlack text-sfYellow flex items-center justify-center flex-shrink-0">
+<i data-lucide="alert-triangle" class="w-5 h-5"></i>
+</div>
+<div class="space-y-1 text-sm">
+<p class="font-display font-extrabold text-base text-sfBlack">Conexión USB directa no disponible en este entorno</p>
+<p id="serial-unsupported-reason" class="text-neutral-900 leading-relaxed">
+Para conectar tu Arduino por cable USB necesitas abrir esta página directamente en <strong>Google Chrome</strong> o <strong>Microsoft Edge</strong> en una computadora (no dentro de una vista previa o iframe restringido). Mientras tanto, puedes probar libremente la lista de horarios y ver el comando exacto que se generará.
+</p>
+</div>
+</div>
+</div>
+
+<!-- Panel Principal del Configurador -->
+<div class="bg-sfWhite rounded-3xl p-6 sm:p-8 neo-card">
+
+<!-- Barra Superior de Conexión USB -->
+<div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4 pb-6 mb-8 border-b-4 border-sfBlack">
+<div class="flex items-center gap-3.5">
+<div id="usb-status-icon" class="w-12 h-12 rounded-2xl bg-neutral-200 neo-border flex items-center justify-center transition-colors">
+<i data-lucide="plug-zap" class="w-6 h-6 text-sfBlack"></i>
+</div>
+<div>
+<div class="flex items-center gap-2">
+<span id="usb-status-dot" class="w-3 h-3 rounded-full bg-red-500 border border-sfBlack"></span>
+<span id="usb-status-text" class="font-display font-extrabold text-lg">Arduino Desconectado</span>
+</div>
+<p id="usb-status-subtext" class="text-xs text-neutral-600">Conecta el cable USB de tu SmartFeed y presiona el botón para vincular</p>
+</div>
+</div>
+
+<div class="flex items-center gap-3">
+<button id="btn-conectar-usb" class="neo-btn bg-sfBlue hover:bg-blue-700 text-sfWhite font-bold text-sm px-6 py-3.5 rounded-2xl flex items-center gap-2">
+<i data-lucide="usb" class="w-4 h-4"></i>
+<span id="btn-conectar-label">Conectar Arduino por USB</span>
+</button>
+</div>
+</div>
+
+<div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
+
+<!-- Columna Izquierda: Lista Dinámica de Horarios (1 a 10) -->
+<div class="lg:col-span-7 space-y-5">
+<div class="flex flex-wrap items-center justify-between gap-2">
+<div>
+<h3 class="font-display font-extrabold text-xl">Horarios de Alimentación</h3>
+<p class="text-xs text-neutral-600">La compuerta se abrirá 3 segundos en cada hora y cerrará sola.</p>
+</div>
+<span id="contador-horarios" class="bg-sfYellow text-sfBlack font-mono font-bold text-xs px-3 py-1 rounded-full neo-border">
+2 / 10 comidas
+</span>
+</div>
+
+<!-- Contenedor de filas dinámicas -->
+<div id="lista-horarios-container" class="space-y-3">
+<!-- Generado por JavaScript -->
+</div>
+
+<!-- Botón Añadir Horario -->
+<div class="pt-1">
+<button id="btn-agregar-horario" type="button" class="w-full neo-btn bg-sfOffWhite hover:bg-sfYellow/40 text-sfBlack font-bold text-sm py-3 px-4 rounded-xl flex items-center justify-center gap-2 border-dashed">
+<i data-lucide="plus-circle" class="w-4 h-4 text-sfBlue"></i>
+<span>+ Añadir horario</span>
+</button>
+</div>
+
+<!-- Botones de Acción Principal y Prueba -->
+<div class="grid grid-cols-1 sm:grid-cols-12 gap-3 pt-4 border-t-2 border-neutral-200">
+<button id="btn-guardar-arduino" type="button" disabled class="sm:col-span-7 neo-btn bg-sfYellow hover:bg-amber-300 text-sfBlack font-extrabold text-sm py-4 px-5 rounded-2xl flex items-center justify-center gap-2">
+<i data-lucide="save" class="w-5 h-5"></i>
+<span>Guardar horarios en SmartFeed</span>
+</button>
+
+<button id="btn-probar-compuerta" type="button" disabled class="sm:col-span-5 neo-btn bg-sfWhite hover:bg-neutral-100 text-sfBlack font-bold text-sm py-4 px-4 rounded-2xl flex items-center justify-center gap-2">
+<i data-lucide="play-circle" class="w-5 h-5 text-sfBlue"></i>
+<span>Probar compuerta ahora</span>
+</button>
+</div>
+
+<!-- Banner de Confirmación de Guardado -->
+<div id="feedback-guardado" class="hidden rounded-2xl p-4 neo-border text-sm font-semibold flex items-center gap-3">
+<i id="feedback-icon" data-lucide="check-circle-2" class="w-5 h-5 flex-shrink-0"></i>
+<span id="feedback-text"></span>
+</div>
+</div>
+
+<!-- Columna Derecha: Vista Previa del Comando + Monitor Serial en Vivo -->
+<div class="lg:col-span-5 space-y-5">
+<!-- Comando que se enviará -->
+<div class="bg-sfOffWhite rounded-2xl p-5 neo-border">
+<div class="flex items-center justify-between mb-2">
+<span class="text-xs font-bold uppercase tracking-wider text-neutral-600">Trama Serial a Enviar</span>
+<span class="text-[11px] font-mono bg-sfBlack text-sfYellow px-2 py-0.5 rounded">EEPROM</span>
+</div>
+<div class="bg-sfBlack text-sfYellow font-mono text-sm p-3.5 rounded-xl overflow-x-auto select-all">
+<code id="preview-comando-set">SET:08:00,19:30</code>
+</div>
+<p class="text-[11px] text-neutral-600 mt-2">
+Se ordena cronológicamente de forma automática antes de grabarse en la memoria interna del Arduino.
+</p>
+</div>
+
+<!-- Monitor Serial Compacto -->
+<div class="bg-sfBlack text-sfWhite rounded-2xl p-5 neo-border">
+<div class="flex items-center justify-between pb-3 mb-3 border-b border-neutral-800">
+<div class="flex items-center gap-2">
+<i data-lucide="terminal" class="w-4 h-4 text-sfYellow"></i>
+<span class="font-mono text-xs font-bold uppercase tracking-wider">Monitor Serial (9600)</span>
+</div>
+<button id="btn-limpiar-consola" type="button" class="text-[11px] font-mono text-neutral-400 hover:text-sfWhite underline">
+Limpiar
+</button>
+</div>
+<div id="serial-console-log" class="h-52 overflow-y-auto font-mono text-xs space-y-1.5 pr-1 text-neutral-300">
+<div class="text-neutral-500">[Sistema] Esperando conexión USB con SmartFeed...</div>
+</div>
+</div>
+</div>
+
+</div>
+</div>
+</div>
+</section>
+
+<!-- ==========================================
+FOOTER / PIE DE PÁGINA
+=========================================== -->
+<footer class="bg-sfBlack text-sfWhite border-t-4 border-sfBlack py-12">
+<div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+<div class="flex flex-col md:flex-row justify-between items-center gap-6">
+<div class="flex items-center gap-3">
+<div class="w-10 h-10 rounded-lg overflow-hidden border-2 border-sfWhite bg-sfBlack">
+<svg viewBox="0 0 200 200" class="w-full h-full" xmlns="http://www.w3.org/2000/svg">
+<rect width="200" height="200" fill="#0A0A0A"/>
+<path d="M 162 10 L 190 10 L 190 108 L 105 108 L 105 68 L 175 68 C 175 45 168 25 162 10 Z" fill="#4E7AD3"/>
+<path d="M 105 112 L 190 112 L 190 190 L 108 190 C 115 165 112 135 105 112 Z" fill="#FFFFFF"/>
+<line x1="112" y1="150" x2="165" y2="150" stroke="#0A0A0A" stroke-width="6" stroke-linecap="round"/>
+<path d="M 28 10 L 158 10 C 168 30 173 50 173 65 L 138 65 C 138 38 118 20 96 20 C 70 20 50 40 50 65 C 50 90 70 110 96 110 C 108 135 112 165 103 190 L 58 190 C 72 162 72 130 52 106 C 36 88 22 82 10 80 L 10 68 C 26 56 34 40 34 26 C 34 18 31 13 28 10 Z" fill="#FAD074" stroke="#0A0A0A" stroke-width="5" stroke-linejoin="round"/>
+<circle cx="98" cy="65" r="43" fill="#0A0A0A"/>
+</svg>
+</div>
+<span class="font-display font-extrabold text-xl">Smart<span class="text-sfYellow">Feed</span></span>
+</div>
+
+<p class="text-sm text-neutral-400 text-center">
+Dispensadores automáticos accesibles con tecnología Arduino, DS1307 & EEPROM.
+</p>
+
+<div class="text-xs text-neutral-500">
+© 2026 SmartFeed. Todos los derechos reservados.
+</div>
+</div>
+</div>
+</footer>
+
+<!-- ==========================================
+MODAL DE RESERVA / NOTIFICACIÓN (SIN ALERT)
+=========================================== -->
+<div id="modal-reserva" class="fixed inset-0 z-50 hidden bg-black/60 backdrop-blur-xs flex items-center justify-center p-4">
+<div class="bg-sfWhite rounded-3xl max-w-md w-full p-6 sm:p-8 neo-card relative">
+<button id="close-modal" class="absolute top-4 right-4 w-9 h-9 rounded-xl neo-border bg-sfOffWhite flex items-center justify-center hover:bg-sfYellow" aria-label="Cerrar">
+<i data-lucide="x" class="w-5 h-5"></i>
+</button>
+
+<div class="w-12 h-12 rounded-2xl bg-sfYellow neo-border flex items-center justify-center mb-4">
+<i data-lucide="check-circle-2" class="w-6 h-6 text-sfBlack"></i>
+</div>
+
+<h3 class="font-display font-extrabold text-2xl mb-2">¡Excelente elección!</h3>
+<p class="text-neutral-600 text-sm mb-5">
+Estás a un paso de apartar tu dispensador <strong>SmartFeed ($699 MXN)</strong>. Déjanos tu correo o WhatsApp para coordinar la entrega.
+</p>
+
+<form id="form-reserva" class="space-y-3">
+<input type="text" required placeholder="Tu nombre" class="w-full px-4 py-3 rounded-xl neo-border text-sm focus:outline-none focus:ring-2 focus:ring-sfBlue">
+<input type="text" required placeholder="WhatsApp o Correo electrónico" class="w-full px-4 py-3 rounded-xl neo-border text-sm focus:outline-none focus:ring-2 focus:ring-sfBlue">
+<button type="submit" class="w-full neo-btn bg-sfBlue text-sfWhite font-bold py-3.5 rounded-xl hover:bg-blue-700">
+Confirmar Solicitud ($699 MXN)
+</button>
+</form>
+<div id="reserva-confirmada" class="hidden mt-4 p-3 rounded-xl bg-emerald-100 border-2 border-emerald-700 text-emerald-900 text-xs font-bold text-center">
+¡Solicitud registrada! Nos pondremos en contacto contigo muy pronto.
+</div>
+</div>
+</div>
+
+<!-- ==========================================
+MODAL DEL CÓDIGO BASE ARDUINO (.INO)
+=========================================== -->
+<div id="modal-codigo" class="fixed inset-0 z-50 hidden bg-black/70 backdrop-blur-xs flex items-center justify-center p-4">
+<div class="bg-sfWhite rounded-3xl max-w-3xl w-full p-6 sm:p-8 neo-card relative max-h-[90vh] flex flex-col">
+<div class="flex items-center justify-between pb-4 mb-4 border-b-2 border-neutral-200">
+<div class="flex items-center gap-3">
+<div class="w-10 h-10 rounded-xl bg-sfBlue text-sfWhite neo-border flex items-center justify-center">
+<i data-lucide="cpu" class="w-5 h-5"></i>
+</div>
+<div>
+<h3 class="font-display font-extrabold text-xl">Código Base Arduino (smartfeed.ino)</h3>
+<p class="text-xs text-neutral-600">Precargado en todos los dispensadores SmartFeed (Requiere RTClib y Servo)</p>
+</div>
+</div>
+<button id="close-modal-codigo" class="w-9 h-9 rounded-xl neo-border bg-sfOffWhite flex items-center justify-center hover:bg-sfYellow" aria-label="Cerrar">
+<i data-lucide="x" class="w-5 h-5"></i>
+</button>
+</div>
+
+<div class="overflow-y-auto bg-sfBlack text-neutral-100 rounded-2xl p-4 font-mono text-xs leading-relaxed flex-1 border-2 border-sfBlack">
+<pre id="arduino-base-code">#include &lt;Wire.h&gt;
+#include &lt;RTClib.h&gt;
+#include &lt;Servo.h&gt;
+#include &lt;EEPROM.h&gt;
+
+RTC_DS1307 rtc;
+Servo compuerta;
+
+const int PIN_SERVO = 9;
+const int ANGULO_CERRADO = 0;
+const int ANGULO_ABIERTO = 90;
+const int TIEMPO_APERTURA = 3000; // 3 segundos abierta
+const int MAX_HORARIOS = 10;
+
+struct Horario { byte hora; byte minuto; };
+Horario listaHorarios[MAX_HORARIOS];
+int totalHorarios = 0;
+int ultimoMinutoDispensado = -1;
+
+const int ADDR_TOTAL = 0;
+const int ADDR_INICIO_LISTA = 1;
+
+void setup() {
+Serial.begin(9600);
+compuerta.attach(PIN_SERVO);
+compuerta.write(ANGULO_CERRADO);
+
+if (!rtc.begin()) {
+Serial.println("ERROR: No se detecta el modulo DS1307");
+while (1);
+}
+if (!rtc.isrunning()) {
+rtc.adjust(DateTime(F(__DATE__), F(__TIME__)));
+}
+
+cargarConfiguracion();
+Serial.println("SMARTFEED_LISTO");
+}
+
+void loop() {
+revisarComandosWeb();
+DateTime ahora = rtc.now();
+
+if (ahora.minute() != ultimoMinutoDispensado) {
+for (int i = 0; i &lt; totalHorarios; i++) {
+if (ahora.hour() == listaHorarios[i].hora &amp;&amp; ahora.minute() == listaHorarios[i].minuto) {
+dispensarComida();
+ultimoMinutoDispensado = ahora.minute();
+break;
+}
+}
+}
+delay(500);
+}
+
+void dispensarComida() {
+Serial.println("DISPENSANDO...");
+compuerta.write(ANGULO_ABIERTO);
+delay(TIEMPO_APERTURA);
+compuerta.write(ANGULO_CERRADO);
+Serial.println("COMPUERTA_CERRADA");
+}
+
+void revisarComandosWeb() {
+if (Serial.available() &gt; 0) {
+String mensaje = Serial.readStringUntil('\n');
+mensaje.trim();
+
+if (mensaje.startsWith("SET:")) {
+procesarListaHorarios(mensaje.substring(4));
+} else if (mensaje == "TEST") {
+dispensarComida();
+}
+}
+}
+
+void procesarListaHorarios(String datos) {
+int nuevoTotal = 0;
+if (datos.length() &gt; 0) {
+int inicio = 0;
+while (inicio &lt; datos.length() &amp;&amp; nuevoTotal &lt; MAX_HORARIOS) {
+int coma = datos.indexOf(',', inicio);
+String par = (coma == -1) ? datos.substring(inicio) : datos.substring(inicio, coma);
+int dosPuntos = par.indexOf(':');
+if (dosPuntos != -1) {
+int h = par.substring(0, dosPuntos).toInt();
+int m = par.substring(dosPuntos + 1).toInt();
+if (h &gt;= 0 &amp;&amp; h &lt;= 23 &amp;&amp; m &gt;= 0 &amp;&amp; m &lt;= 59) {
+listaHorarios[nuevoTotal].hora = h;
+listaHorarios[nuevoTotal].minuto = m;
+nuevoTotal++;
+}
+}
+if (coma == -1) break;
+inicio = coma + 1;
+}
+}
+totalHorarios = nuevoTotal;
+guardarConfiguracion();
+Serial.print("OK_GUARDADOS:");
+Serial.println(totalHorarios);
+}
+
+void guardarConfiguracion() {
+EEPROM.update(ADDR_TOTAL, totalHorarios);
+for (int i = 0; i &lt; totalHorarios; i++) {
+int dir = ADDR_INICIO_LISTA + (i * 2);
+EEPROM.update(dir, listaHorarios[i].hora);
+EEPROM.update(dir + 1, listaHorarios[i].minuto);
+}
+}
+
+void cargarConfiguracion() {
+int guardados = EEPROM.read(ADDR_TOTAL);
+if (guardados == 255 || guardados &gt; MAX_HORARIOS) {
+totalHorarios = 1;
+listaHorarios[0] = {8, 0};
+guardarConfiguracion();
+return;
+}
+totalHorarios = guardados;
+for (int i = 0; i &lt; totalHorarios; i++) {
+int dir = ADDR_INICIO_LISTA + (i * 2);
+listaHorarios[i].hora = EEPROM.read(dir);
+listaHorarios[i].minuto = EEPROM.read(dir + 1);
+}
+}</pre>
+</div>
+
+<div class="pt-4 mt-4 border-t-2 border-neutral-200 flex items-center justify-between gap-4">
+<span id="copy-code-status" class="text-xs font-bold text-emerald-700 opacity-0 transition-opacity">¡Código copiado al portapapeles!</span>
+<button id="btn-copiar-codigo" class="neo-btn bg-sfYellow hover:bg-amber-300 text-sfBlack font-bold text-sm px-5 py-2.5 rounded-xl flex items-center gap-2">
+<i data-lucide="copy" class="w-4 h-4"></i>
+<span>Copiar código</span>
+</button>
+</div>
+</div>
+</div>
+
+<!-- ==========================================
+SCRIPTS DE INTERACTIVIDAD Y WEB SERIAL API
+=========================================== -->
+<script>
+// Inicializar iconos de Lucide
+lucide.createIcons();
+
+// Menú móvil
+const mobileMenuBtn = document.getElementById('mobile-menu-btn');
+const mobileMenu = document.getElementById('mobile-menu');
+mobileMenuBtn.addEventListener('click', () => {
+mobileMenu.classList.toggle('hidden');
+});
+
+// ==========================================
+// 1. SIMULADOR VISUAL DEL HERO / FUNCIONAMIENTO
+// ==========================================
+const btnSimular = document.getElementById('btn-simular-compuerta');
+const simClock = document.getElementById('sim-clock');
+const simServo = document.getElementById('sim-servo');
+const simFood = document.getElementById('sim-food');
+const simBadge = document.getElementById('sim-status-badge');
+let simRunning = false;
+
+btnSimular.addEventListener('click', () => {
+if (simRunning) return;
+simRunning = true;
+btnSimular.disabled = true;
+
+simClock.textContent = '08:00:00 AM';
+simBadge.textContent = 'HORA DETECTADA';
+simBadge.className = 'px-2.5 py-0.5 rounded bg-sfYellow text-sfBlack font-bold';
+simServo.textContent = '90° (Compuerta Abierta)';
+simServo.className = 'text-sfYellow font-bold';
+simFood.textContent = 'Dispensando 3 segundos...';
+simFood.className = 'text-emerald-400 font-bold';
+
+setTimeout(() => {
+simClock.textContent = '08:00:03 AM';
+simBadge.textContent = 'CICLO COMPLETADO';
+simBadge.className = 'px-2.5 py-0.5 rounded bg-sfBlue text-white font-bold';
+simServo.textContent = '0° (Compuerta Cerrada)';
+simServo.className = 'text-sfWhite font-bold';
+simFood.textContent = 'Porción servida en plato';
+simFood.className = 'text-neutral-300';
+}, 3000);
+
+setTimeout(() => {
+simClock.textContent = '07:59:58 AM';
+simBadge.textContent = 'EN ESPERA';
+simBadge.className = 'px-2.5 py-0.5 rounded bg-neutral-800 text-neutral-300';
+simFood.textContent = 'Horario guardado';
+simRunning = false;
+btnSimular.disabled = false;
+}, 5500);
+});
+
+// ==========================================
+// 2. GESTIÓN DINÁMICA DE HORARIOS (1 A 10)
+// ==========================================
+const MAX_HORARIOS = 10;
+let horariosConfigurados = ['08:00', '19:30'];
+
+const listaContainer = document.getElementById('lista-horarios-container');
+const contadorHorarios = document.getElementById('contador-horarios');
+const btnAgregarHorario = document.getElementById('btn-agregar-horario');
+const previewComandoSet = document.getElementById('preview-comando-set');
+
+function generarComandoSet() {
+const ordenados = [...horariosConfigurados]
+.filter(h => h && h.includes(':'))
+.sort((a, b) => a.localeCompare(b));
+return `SET:${ordenados.join(',')}`;
+}
+
+function actualizarVistaHorarios() {
+listaContainer.innerHTML = '';
+
+horariosConfigurados.forEach((hora, index) => {
+const row = document.createElement('div');
+row.className = 'flex items-center justify-between gap-3 bg-sfOffWhite p-3.5 rounded-2xl neo-border transition-all';
+
+row.innerHTML = `
+<div class="flex items-center gap-3">
+<span class="w-8 h-8 rounded-xl bg-sfBlack text-sfYellow font-display font-bold text-sm flex items-center justify-center flex-shrink-0">
+${index + 1}
+</span>
+<div>
+<span class="block text-xs font-bold uppercase text-neutral-500">Comida ${index + 1}</span>
+<span class="text-[11px] text-neutral-600">Apertura automática de 3s</span>
+</div>
+</div>
+
+<div class="flex items-center gap-2 sm:gap-3">
+<input
+type="time"
+value="${hora}"
+data-index="${index}"
+aria-label="Hora de Comida ${index + 1}"
+class="input-hora-comida px-3 py-2 rounded-xl neo-border font-mono font-bold text-sm sm:text-base bg-sfWhite focus:outline-none focus:ring-2 focus:ring-sfBlue"
+>
+<button
+type="button"
+data-index="${index}"
+${horariosConfigurados.length <= 1 ? 'disabled title="Debe haber al menos 1 horario"' : 'title="Eliminar horario"'}
+class="btn-eliminar-horario w-10 h-10 rounded-xl neo-border bg-sfWhite hover:bg-red-100 text-red-600 flex items-center justify-center disabled:opacity-35 disabled:hover:bg-sfWhite disabled:cursor-not-allowed transition-colors"
+>
+<i data-lucide="trash-2" class="w-4 h-4"></i>
+</button>
+</div>
+`;
+listaContainer.appendChild(row);
+});
+
+// Re-renderizar iconos dentro de las filas nuevas
+lucide.createIcons();
+
+// Actualizar contador y botón "+ Añadir horario"
+contadorHorarios.textContent = `${horariosConfigurados.length} / ${MAX_HORARIOS} comidas`;
+btnAgregarHorario.disabled = horariosConfigurados.length >= MAX_HORARIOS;
+
+// Actualizar vista previa del comando SET
+previewComandoSet.textContent = generarComandoSet();
+
+// Listeners para cambios en los inputs de hora
+document.querySelectorAll('.input-hora-comida').forEach(input => {
+input.addEventListener('change', (e) => {
+const idx = parseInt(e.target.dataset.index, 10);
+if (e.target.value) {
+horariosConfigurados[idx] = e.target.value;
+previewComandoSet.textContent = generarComandoSet();
+}
+});
+});
+
+// Listeners para eliminar fila
+document.querySelectorAll('.btn-eliminar-horario').forEach(btn => {
+btn.addEventListener('click', (e) => {
+if (horariosConfigurados.length <= 1) return;
+const idx = parseInt(e.currentTarget.dataset.index, 10);
+horariosConfigurados.splice(idx, 1);
+actualizarVistaHorarios();
+});
+});
+}
+
+btnAgregarHorario.addEventListener('click', () => {
+if (horariosConfigurados.length >= MAX_HORARIOS) return;
+// Sugerir una hora siguiente razonable
+const ultimaHora = horariosConfigurados[horariosConfigurados.length - 1] || '12:00';
+const [hStr, mStr] = ultimaHora.split(':');
+const siguienteHora = String((parseInt(hStr, 10) + 4) % 24).padStart(2, '0');
+horariosConfigurados.push(`${siguienteHora}:${mStr}`);
+actualizarVistaHorarios();
+});
+
+// Inicializar filas por defecto
+actualizarVistaHorarios();
+
+// ==========================================
+// 3. CONEXIÓN USB REAL MEDIANTE WEB SERIAL API
+// ==========================================
+let serialPort = null;
+let serialReader = null;
+let serialWriter = null;
+let isConnected = false;
+let keepReading = false;
+
+const unsupportedBanner = document.getElementById('serial-unsupported-banner');
+const unsupportedReason = document.getElementById('serial-unsupported-reason');
+const btnConectarUsb = document.getElementById('btn-conectar-usb');
+const btnConectarLabel = document.getElementById('btn-conectar-label');
+const btnGuardarArduino = document.getElementById('btn-guardar-arduino');
+const btnProbarCompuerta = document.getElementById('btn-probar-compuerta');
+const usbStatusIcon = document.getElementById('usb-status-icon');
+const usbStatusDot = document.getElementById('usb-status-dot');
+const usbStatusText = document.getElementById('usb-status-text');
+const usbStatusSubtext = document.getElementById('usb-status-subtext');
+const serialConsoleLog = document.getElementById('serial-console-log');
+const btnLimpiarConsola = document.getElementById('btn-limpiar-consola');
+const feedbackGuardado = document.getElementById('feedback-guardado');
+const feedbackIcon = document.getElementById('feedback-icon');
+const feedbackText = document.getElementById('feedback-text');
+
+function logSerial(mensaje, tipo = 'info') {
+const line = document.createElement('div');
+const horaAhora = new Date().toLocaleTimeString('es-MX', { hour12: false });
+
+if (tipo === 'tx') {
+line.className = 'text-sfYellow';
+line.textContent = `[${horaAhora}] TX → ${mensaje}`;
+} else if (tipo === 'rx') {
+line.className = 'text-emerald-400 font-bold';
+line.textContent = `[${horaAhora}] RX ← ${mensaje}`;
+} else if (tipo === 'error') {
+line.className = 'text-red-400';
+line.textContent = `[${horaAhora}] ERROR: ${mensaje}`;
+} else {
+line.className = 'text-neutral-400';
+line.textContent = `[${horaAhora}] ${mensaje}`;
+}
+
+serialConsoleLog.appendChild(line);
+serialConsoleLog.scrollTop = serialConsoleLog.scrollHeight;
+}
+
+btnLimpiarConsola.addEventListener('click', () => {
+serialConsoleLog.innerHTML = '';
+logSerial('Consola limpiada.');
+});
+
+function mostrarFeedback(mensaje, exito = true) {
+feedbackGuardado.classList.remove('hidden', 'bg-emerald-100', 'text-emerald-900', 'bg-red-100', 'text-red-900');
+if (exito) {
+feedbackGuardado.classList.add('bg-emerald-100', 'text-emerald-900');
+feedbackIcon.setAttribute('data-lucide', 'check-circle-2');
+} else {
+feedbackGuardado.classList.add('bg-red-100', 'text-red-900');
+feedbackIcon.setAttribute('data-lucide', 'alert-circle');
+}
+feedbackText.textContent = mensaje;
+lucide.createIcons();
+}
+
+function actualizarEstadoUI(conectado) {
+isConnected = conectado;
+if (conectado) {
+usbStatusIcon.className = 'w-12 h-12 rounded-2xl bg-emerald-400 neo-border flex items-center justify-center transition-colors';
+usbStatusDot.className = 'w-3 h-3 rounded-full bg-emerald-500 border border-sfBlack animate-pulse';
+usbStatusText.textContent = 'SmartFeed Conectado';
+usbStatusSubtext.textContent = 'Puerto USB activo a 9600 baudios • Listo para grabar horarios';
+btnConectarLabel.textContent = 'Desconectar USB';
+btnConectarUsb.className = 'neo-btn bg-sfBlack hover:bg-neutral-800 text-sfWhite font-bold text-sm px-6 py-3.5 rounded-2xl flex items-center gap-2';
+btnGuardarArduino.disabled = false;
+btnProbarCompuerta.disabled = false;
+} else {
+usbStatusIcon.className = 'w-12 h-12 rounded-2xl bg-neutral-200 neo-border flex items-center justify-center transition-colors';
+usbStatusDot.className = 'w-3 h-3 rounded-full bg-red-500 border border-sfBlack';
+usbStatusText.textContent = 'Arduino Desconectado';
+usbStatusSubtext.textContent = 'Conecta el cable USB de tu SmartFeed y presiona el botón para vincular';
+btnConectarLabel.textContent = 'Conectar Arduino por USB';
+btnConectarUsb.className = 'neo-btn bg-sfBlue hover:bg-blue-700 text-sfWhite font-bold text-sm px-6 py-3.5 rounded-2xl flex items-center gap-2';
+btnGuardarArduino.disabled = true;
+btnProbarCompuerta.disabled = true;
+}
+}
+
+// Verificar compatibilidad de Web Serial API al cargar
+function verificarCompatibilidadSerial() {
+if (!('serial' in navigator)) {
+unsupportedBanner.classList.remove('hidden');
+btnConectarUsb.disabled = true;
+btnConectarLabel.textContent = 'Navegador no compatible';
+logSerial('Web Serial API no soportada en este navegador. Usa Google Chrome o Microsoft Edge.', 'error');
+return false;
+}
+return true;
+}
+
+verificarCompatibilidadSerial();
+
+// Leer flujo de datos entrantes desde el Arduino
+async function leerDatosArduino() {
+const textDecoder = new TextDecoderStream();
+const readableStreamClosed = serialPort.readable.pipeTo(textDecoder.writable);
+const reader = textDecoder.readable.getReader();
+serialReader = reader;
+
+let bufferLinea = '';
+
+try {
+while (keepReading) {
+const { value, done } = await reader.read();
+if (done) break;
+if (value) {
+bufferLinea += value;
+const lineas = bufferLinea.split('\n');
+bufferLinea = lineas.pop(); // Guardar fragmento incompleto
+
+for (const lineaCruda of lineas) {
+const linea = lineaCruda.trim();
+if (!linea) continue;
+
+logSerial(linea, 'rx');
+
+if (linea === 'SMARTFEED_LISTO') {
+mostrarFeedback('¡SmartFeed vinculado correctamente! Ya puedes guardar tus horarios.', true);
+} else if (linea.startsWith('OK_GUARDADOS:')) {
+const cantidad = linea.split(':')[1] || horariosConfigurados.length;
+mostrarFeedback(`¡Éxito! Se guardaron ${cantidad} horario(s) en la memoria permanente de tu SmartFeed.`, true);
+} else if (linea === 'DISPENSANDO...') {
+mostrarFeedback('Abriendo compuerta durante 3 segundos...', true);
+} else if (linea === 'COMPUERTA_CERRADA') {
+mostrarFeedback('Prueba completada: la compuerta volvió a cerrarse.', true);
+}
+}
+}
+}
+} catch (err) {
+if (keepReading) {
+logSerial(`Conexión interrumpida: ${err.message}`, 'error');
+}
+} finally {
+reader.releaseLock();
+}
+}
+
+// Enviar comando por USB al Arduino
+async function enviarComandoSerial(comando) {
+if (!serialPort || !serialPort.writable) {
+mostrarFeedback('No hay un puerto USB activo. Conecta tu Arduino primero.', false);
+return;
+}
+
+try {
+const encoder = new TextEncoder();
+const writer = serialPort.writable.getWriter();
+await writer.write(encoder.encode(comando + '\n'));
+writer.releaseLock();
+logSerial(comando, 'tx');
+} catch (err) {
+logSerial(`Error al enviar datos: ${err.message}`, 'error');
+mostrarFeedback('Error al comunicarse con el Arduino. Revisa el cable USB.', false);
+}
+}
+
+// Conectar / Desconectar puerto USB
+async function toggleConexionUSB() {
+if (isConnected) {
+await desconectarUSB();
+return;
+}
+
+try {
+logSerial('Solicitando selección de puerto USB...');
+serialPort = await navigator.serial.requestPort();
+await serialPort.open({ baudRate: 9600 });
+
+keepReading = true;
+actualizarEstadoUI(true);
+logSerial('Puerto abierto a 9600 baudios. Iniciando Arduino...');
+leerDatosArduino();
+} catch (err) {
+if (err.name === 'NotFoundError') {
+logSerial('Selección de puerto cancelada por el usuario.');
+} else if (err.name === 'SecurityError' || (err.message && err.message.includes('permissions policy'))) {
+unsupportedBanner.classList.remove('hidden');
+unsupportedReason.innerHTML = 'El entorno actual bloquea el acceso a puertos USB por políticas de seguridad (iframe). <strong>Descarga o abre este archivo HTML directamente en Google Chrome o Microsoft Edge</strong> para conectar tu Arduino.';
+logSerial('Acceso bloqueado por política de iframe. Abre la página en una pestaña directa.', 'error');
+} else {
+logSerial(`No se pudo conectar: ${err.message}`, 'error');
+mostrarFeedback('No se pudo abrir el puerto USB. Asegúrate de que no esté abierto en el IDE de Arduino.', false);
+}
+}
+}
+
+async function desconectarUSB() {
+keepReading = false;
+try {
+if (serialReader) {
+await serialReader.cancel();
+}
+if (serialPort) {
+await serialPort.close();
+}
+} catch (err) {
+console.warn('Error al cerrar puerto:', err);
+} finally {
+serialPort = null;
+actualizarEstadoUI(false);
+logSerial('Dispositivo desconectado.');
+}
+}
+
+btnConectarUsb.addEventListener('click', toggleConexionUSB);
+
+// Detectar desconexión física del cable USB
+if ('serial' in navigator) {
+navigator.serial.addEventListener('disconnect', () => {
+if (isConnected) {
+desconectarUSB();
+mostrarFeedback('Se desconectó el cable USB de SmartFeed.', false);
+}
+});
+}
+
+// Botón Guardar Horarios en SmartFeed
+btnGuardarArduino.addEventListener('click', async () => {
+// Ordenar visualmente también para claridad del usuario
+horariosConfigurados = [...horariosConfigurados]
+.filter(h => h && h.includes(':'))
+.sort((a, b) => a.localeCompare(b));
+actualizarVistaHorarios();
+
+const trama = generarComandoSet();
+await enviarComandoSerial(trama);
+});
+
+// Botón Probar Compuerta Ahora
+btnProbarCompuerta.addEventListener('click', async () => {
+await enviarComandoSerial('TEST');
+});
+
+// ==========================================
+// 4. MODALES (RESERVA Y CÓDIGO .INO)
+// ==========================================
+const modal = document.getElementById('modal-reserva');
+const btnReservar = document.getElementById('btn-reservar');
+const closeModal = document.getElementById('close-modal');
+const formReserva = document.getElementById('form-reserva');
+const reservaConfirmada = document.getElementById('reserva-confirmada');
+
+btnReservar.addEventListener('click', () => {
+modal.classList.remove('hidden');
+reservaConfirmada.classList.add('hidden');
+});
+
+closeModal.addEventListener('click', () => modal.classList.add('hidden'));
+modal.addEventListener('click', (e) => { if (e.target === modal) modal.classList.add('hidden'); });
+
+formReserva.addEventListener('submit', (e) => {
+e.preventDefault();
+reservaConfirmada.classList.remove('hidden');
+formReserva.reset();
+});
+
+// Modal Código Base .ino
+const modalCodigo = document.getElementById('modal-codigo');
+const btnVerCodigo = document.getElementById('btn-ver-codigo');
+const closeModalCodigo = document.getElementById('close-modal-codigo');
+const btnCopiarCodigo = document.getElementById('btn-copiar-codigo');
+const copyCodeStatus = document.getElementById('copy-code-status');
+
+btnVerCodigo.addEventListener('click', () => modalCodigo.classList.remove('hidden'));
+closeModalCodigo.addEventListener('click', () => modalCodigo.classList.add('hidden'));
+modalCodigo.addEventListener('click', (e) => { if (e.target === modalCodigo) modalCodigo.classList.add('hidden'); });
+
+btnCopiarCodigo.addEventListener('click', () => {
+const codeText = document.getElementById('arduino-base-code').innerText;
+const textarea = document.createElement('textarea');
+textarea.value = codeText;
+document.body.appendChild(textarea);
+textarea.select();
+document.execCommand('copy');
+document.body.removeChild(textarea);
+
+copyCodeStatus.classList.remove('opacity-0');
+setTimeout(() => copyCodeStatus.classList.add('opacity-0'), 2500);
+});
+</script>
+</body>
+</html>
